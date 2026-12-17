@@ -1,0 +1,11 @@
+{
+  "name": "flop-cash",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Flop Cash — aplikasi Android (Capacitor) yang memuat situs Flop Cash dari GitHub Pages",
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  }
+}

@@ -1,0 +1,38 @@
+name: Build APK Android
+on:
+  push:
+    branches: [main]
+    paths: ['capacitor.config.json', 'package.json', 'android-icons/**', '.github/workflows/apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+      # kunci tanda tangan yang sama dipakai ulang, supaya APK baru bisa menimpa yang lama
+      - uses: actions/cache@v4
+        with: { path: ~/.android/debug.keystore, key: flopcash-debug-keystore }
+      - run: npm install
+      - run: mkdir -p www && cp -r site/* www/
+      - run: npx cap add android
+      - name: Pasang ikon Flop Cash
+        run: |
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          for d in android-icons/mipmap-*; do cp $d/*.png android/app/src/main/res/$(basename $d)/; done
+      - run: npx cap sync android
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk FlopCash.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: Flop Cash APK terbaru
+          body: Unduh FlopCash.apk di bawah lalu pasang di HP Android. Isi aplikasi diperbarui otomatis dari GitHub Pages, jadi APK ini jarang perlu dipasang ulang.
+          files: FlopCash.apk
+          make_latest: true

@@ -1,0 +1,10 @@
+{
+  "appId": "id.dotmedia.flopcash",
+  "appName": "Flop Cash",
+  "webDir": "www",
+  "server": {
+    "url": "https://dotmediaarchive04-droid.github.io/flop-cash/",
+    "androidScheme": "https"
+  },
+  "android": { "backgroundColor": "#0a63d6" }
+}

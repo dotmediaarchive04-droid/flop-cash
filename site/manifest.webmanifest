@@ -1,0 +1,22 @@
+{
+  "name": "Flop Cash",
+  "short_name": "Flop Cash",
+  "description": "Arsip harian keuangan, kampus, dan job dotmedia.",
+  "id": "./",
+  "start_url": "./#beranda",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f7fc",
+  "theme_color": "#0a63d6",
+  "lang": "id",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Catat pengeluaran", "url": "./?catat=out#beranda", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Catat pemasukan", "url": "./?catat=in#beranda", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
